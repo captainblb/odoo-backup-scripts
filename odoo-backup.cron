@@ -1,0 +1,16 @@
+# Odoo Backup Cron Jobs
+# 
+# To install this crontab:
+# 1. Copy this file to the Ubuntu VM
+# 2. Run: sudo crontab -u root odoo-backup.cron
+# 
+# Or manually add these lines to root's crontab with: sudo crontab -e
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Run Odoo backup daily at 2:00 AM
+0 2 * * * /usr/local/bin/odoo-backup.sh >> /var/log/odoo-backup.log 2>&1
+
+# Run cleanup of old backups daily at 3:00 AM (after backup completes)
+0 3 * * * /usr/local/bin/cleanup-old-backups.sh >> /var/log/odoo-backup.log 2>&1

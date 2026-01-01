@@ -1,0 +1,43 @@
+# Odoo Backup Configuration File
+# Copy this file to /etc/odoo-backup/backup.conf and customize for your environment
+
+# Odoo Database Configuration
+ODOO_DB="odoo"
+ODOO_USER="odoo"
+
+# Backup Storage Configuration
+BACKUP_DIR="/mnt/odoo-backup"
+FILESTORE_PATH="/var/lib/odoo/.local/share/Odoo/filestore/odoo"
+
+# Retention Policy (in days)
+RETENTION_DAYS="7"
+
+# Notification Configuration
+# Options: email, slack, discord, telegram, ntfy, all
+NOTIFICATION_METHOD="slack"
+
+# Email Notification (if using email method)
+EMAIL_TO="admin@example.com"
+EMAIL_FROM="odoo-backup@odoo-server"
+SMTP_SERVER="localhost"
+
+# Slack Notification (if using slack method)
+# Create webhook at: https://api.slack.com/messaging/webhooks
+SLACK_WEBHOOK_URL="https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+
+# Discord Notification (if using discord method)
+# Create webhook in Discord channel settings -> Integrations -> Webhooks
+DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/YOUR/WEBHOOK/URL"
+
+# Telegram Notification (if using telegram method)
+# Create bot with @BotFather and get chat ID from @userinfobot
+TELEGRAM_BOT_TOKEN="123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
+TELEGRAM_CHAT_ID="123456789"
+
+# ntfy Notification (if using ntfy method)
+# Use ntfy.sh (public) or self-hosted ntfy server
+NTFY_TOPIC="odoo-backup"
+NTFY_SERVER="https://ntfy.sh"
+
+# Logging
+LOG_FILE="/var/log/odoo-backup.log"
